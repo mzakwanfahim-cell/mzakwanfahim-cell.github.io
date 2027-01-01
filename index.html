@@ -6,14 +6,31 @@
   <title>animate</title>
   <style>
     body { margin: 0; background: #003366; display: flex; justify-content: center; }
+    #stage { position: relative; width: 640px; height: 480px; }
+    #logoVideo { position: absolute; left: 250px; top: 118px; width: 365px; height: 245px; display: none; }
   </style>
 </head>
 <body>
-  <object type="application/x-shockwave-flash" data="animate.swf" width="640" height="480">
-    <param name="movie" value="animate.swf">
-    <param name="bgcolor" value="#003366">
-  </object>
+  <div id="stage">
+    <object type="application/x-shockwave-flash" data="animate.swf" width="640" height="480">
+      <param name="movie" value="animate.swf">
+      <param name="bgcolor" value="#003366">
+      <param name="allowScriptAccess" value="sameDomain">
+    </object>
+    <video id="logoVideo" src="cybersafe_logo.mp4" controls playsinline></video>
+  </div>
 
+  <script>
+    const logoVideo = document.getElementById('logoVideo');
+    function showLogo() {
+      logoVideo.style.display = 'block';
+      logoVideo.play().catch(() => {});
+    }
+    function hideLogo() {
+      logoVideo.pause();
+      logoVideo.style.display = 'none';
+    }
+  </script>
   <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 </body>
 </html>
